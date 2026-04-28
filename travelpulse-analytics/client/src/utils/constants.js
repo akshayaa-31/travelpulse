@@ -1,0 +1,104 @@
+//////////////////////////////////////////////////
+// 🔹 APP CONFIG
+//////////////////////////////////////////////////
+
+export const APP_NAME = "TravelPulse";
+export const APP_VERSION = "1.0.0";
+
+//////////////////////////////////////////////////
+// 🔹 API CONFIG
+//////////////////////////////////////////////////
+
+export const API_BASE_URL = "http://localhost:5000/api";
+
+export const API_ENDPOINTS = {
+  LOGIN: "/login",
+  SIGNUP: "/signup",
+  PACKAGES: "/packages",
+  BOOKINGS: "/bookings",
+  PAYMENT_CREATE: "/payment/create-order",
+  PAYMENT_VERIFY: "/payment/verify"
+};
+
+//////////////////////////////////////////////////
+// 🔹 ROUTES
+//////////////////////////////////////////////////
+
+export const ROUTES = {
+  LOGIN: "/",
+  SIGNUP: "/signup",
+  HOME: "/home",
+  PACKAGES: "/packages",
+  PACKAGE_DETAILS: "/package/:id",
+  PROFILE: "/profile",
+  SETTINGS: "/settings",
+  PAYMENT: "/payment",
+  TICKET: "/ticket",
+  CONTACT: "/contact",
+  HELP: "/help"
+};
+
+//////////////////////////////////////////////////
+// 🔹 LOCAL STORAGE KEYS
+//////////////////////////////////////////////////
+
+export const STORAGE_KEYS = {
+  TOKEN: "token",
+  PROFILE: "profile",
+  BOOKING: "booking",
+  TICKET: "ticket",
+  SETTINGS: "settings",
+  BOOKINGS_CACHE: "bookings_cache"
+};
+
+//////////////////////////////////////////////////
+// 🔹 TRANSPORT TYPES
+//////////////////////////////////////////////////
+
+export const TRANSPORT_TYPES = ["Flight", "Train", "Bus"];
+
+//////////////////////////////////////////////////
+// 🔹 PAYMENT METHODS
+//////////////////////////////////////////////////
+
+export const PAYMENT_METHODS = ["UPI", "Card", "Net Banking"];
+
+//////////////////////////////////////////////////
+// 🔹 STATUS TYPES
+//////////////////////////////////////////////////
+
+export const STATUS = {
+  SUCCESS: "SUCCESS",
+  FAILED: "FAILED",
+  PENDING: "PENDING",
+  CONFIRMED: "CONFIRMED",
+  CANCELLED: "CANCELLED"
+};
+
+//////////////////////////////////////////////////
+// 🔹 DEFAULT VALUES
+//////////////////////////////////////////////////
+
+export const DEFAULTS = {
+  USER_IMAGE: "https://via.placeholder.com/120",
+  PACKAGE_IMAGE: "https://via.placeholder.com/300",
+  CURRENCY: "₹"
+};
+
+//////////////////////////////////////////////////
+// 🔹 PRICE CONFIG
+//////////////////////////////////////////////////
+
+export const PRICE_CONFIG = {
+  FLIGHT_EXTRA: 5000,
+  TRAIN_EXTRA: 1500
+};
+
+//////////////////////////////////////////////////
+// 🔹 VALIDATION RULES
+//////////////////////////////////////////////////
+
+export const VALIDATION = {
+  PASSWORD_MIN: 6,
+  NAME_MIN: 3
+};

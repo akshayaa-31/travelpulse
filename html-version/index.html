@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelPulse - Smart Travel</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- CSS -->
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+body{
+    font-family:'Poppins',sans-serif;
+    margin:0;
+    background:#f4f7fb;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background:#0d6efd;
+    color:#fff;
+}
+
+.navbar h2{margin:0;}
+
+.navbar a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+/* HERO */
+.hero{
+    height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    color:#fff;
+    background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center/cover;
+}
+
+.hero h1{
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+.hero button{
+    padding:12px 25px;
+    border:none;
+    background:#ffc107;
+    color:#000;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* PACKAGES */
+.packages{
+    padding:50px;
+    text-align:center;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    overflow:hidden;
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card h3{
+    margin:10px;
+}
+
+.card p{
+    color:#555;
+    margin:10px;
+}
+
+.card button{
+    margin:10px;
+    padding:10px;
+    background:#0d6efd;
+    color:#fff;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* FOOTER */
+.footer{
+    background:#111;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>TravelPulse</h2>
+    <div>
+        <a href="login.html">Login</a>
+        <a href="packages.html">Packages</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Explore the World 🌍</h1>
+    <p>Smart Travel Booking & Analytics Platform</p>
+    <button onclick="goToPackages()">Explore Packages</button>
+</div>
+
+<!-- PACKAGES -->
+<div class="packages">
+    <h2>Popular Destinations</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+            <h3>Goa</h3>
+            <p>Beach & Nightlife</p>
+            <button>Book Now</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1526779259212-939e64788e3c">
+            <h3>Manali</h3>
+            <p>Mountain Adventure</p>
+            <button>Book Now</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308">
+            <h3>Dubai</h3>
+            <p>Luxury Trip</p>
+            <button>Book Now</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>© 2026 TravelPulse | All Rights Reserved</p>
+</div>
+
+<!-- JS -->
+<script>
+function goToPackages(){
+    window.location.href = "packages.html";
+}
+</script>
+
+</body>
+</html>

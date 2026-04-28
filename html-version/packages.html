@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Packages - TravelPulse</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family:'Poppins',sans-serif;
+    margin:0;
+    background:#f4f7fb;
+}
+
+/* NAVBAR */
+.navbar{
+    background:#0d6efd;
+    color:#fff;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.navbar a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    padding:30px;
+}
+
+/* FILTER */
+.filter{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input{
+    padding:10px;
+    width:200px;
+    margin:5px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+/* CARDS */
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:20px 50px;
+}
+
+.card{
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    overflow:hidden;
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card h3{
+    margin:10px;
+}
+
+.card p{
+    margin:10px;
+    color:#555;
+}
+
+.card button{
+    margin:10px;
+    padding:10px;
+    width:90%;
+    background:#0d6efd;
+    color:#fff;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* LOADER */
+.loader{
+    text-align:center;
+    font-size:18px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>TravelPulse</h2>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <h2>Explore Travel Packages 🌍</h2>
+</div>
+
+<!-- FILTER -->
+<div class="filter">
+    <input type="text" id="search" placeholder="Search destination...">
+    <input type="number" id="price" placeholder="Max Price">
+    <button onclick="loadPackages()">Filter</button>
+</div>
+
+<!-- PACKAGES -->
+<div id="packagesContainer" class="container"></div>
+
+<div id="loader" class="loader">Loading packages...</div>
+
+<script>
+const API = "http://localhost:5000/api/packages";
+
+async function loadPackages(){
+    const search = document.getElementById("search").value;
+    const price = document.getElementById("price").value;
+
+    let url = API + "?";
+
+    if(search) url += "search=" + search + "&";
+    if(price) url += "max_price=" + price;
+
+    document.getElementById("loader").style.display = "block";
+
+    try{
+        const res = await fetch(url);
+        const data = await res.json();
+
+        displayPackages(data.data || data);
+    }catch(err){
+        console.log(err);
+    }
+
+    document.getElementById("loader").style.display = "none";
+}
+
+function displayPackages(packages){
+    const container = document.getElementById("packagesContainer");
+    container.innerHTML = "";
+
+    packages.forEach(pkg => {
+        container.innerHTML += `
+            <div class="card">
+                <img src="https://source.unsplash.com/400x300/?${pkg.name}">
+                <h3>${pkg.name}</h3>
+                <p>Location: ${pkg.location || "N/A"}</p>
+                <p>Price: ₹${pkg.price}</p>
+                <button onclick="bookPackage(${pkg.id})">Book Now</button>
+            </div>
+        `;
+    });
+}
+
+function bookPackage(id){
+    localStorage.setItem("selectedPackage", id);
+    window.location.href = "payment.html";
+}
+
+// Load initially
+loadPackages();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ticket - TravelPulse</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- jsPDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+body{
+    font-family:'Poppins',sans-serif;
+    margin:0;
+    background:#f4f7fb;
+}
+
+/* NAVBAR */
+.navbar{
+    background:#0d6efd;
+    color:#fff;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.navbar a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+/* CONTAINER */
+.container{
+    max-width:500px;
+    margin:50px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+h2{
+    margin-bottom:10px;
+}
+
+/* DETAILS */
+.details{
+    text-align:left;
+    margin:20px 0;
+}
+
+.details p{
+    margin:5px 0;
+}
+
+/* QR */
+#qr{
+    margin:20px auto;
+}
+
+/* BUTTON */
+button{
+    padding:12px 20px;
+    margin-top:10px;
+    background:#0d6efd;
+    color:#fff;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0b5ed7;
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>TravelPulse</h2>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="packages.html">Packages</a>
+    </div>
+</div>
+
+<!-- TICKET -->
+<div class="container" id="ticket">
+
+    <h2>Booking Confirmed 🎉</h2>
+    <p>Your ticket is ready</p>
+
+    <div class="details" id="details"></div>
+
+    <!-- QR -->
+    <canvas id="qr"></canvas>
+
+    <button onclick="downloadPDF()">Download Ticket PDF</button>
+
+</div>
+
+<!-- QR LIB -->
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+<script>
+const booking = JSON.parse(localStorage.getItem("booking"));
+
+if(!booking){
+    document.getElementById("details").innerHTML = "No booking found";
+}else{
+    document.getElementById("details").innerHTML = `
+        <p><b>Booking ID:</b> ${booking.id}</p>
+        <p><b>User:</b> ${booking.user}</p>
+        <p><b>Package:</b> ${booking.package.name}</p>
+        <p><b>Date:</b> ${booking.date}</p>
+        <p><b>Amount:</b> ₹${booking.totalPrice}</p>
+    `;
+
+    // Generate QR
+    const qrData = `
+        Booking ID: ${booking.id}
+        User: ${booking.user}
+        Package: ${booking.package.name}
+        Amount: ₹${booking.totalPrice}
+    `;
+
+    QRCode.toCanvas(document.getElementById("qr"), qrData);
+}
+
+
+// DOWNLOAD PDF
+function downloadPDF(){
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    doc.text("TravelPulse Ticket", 20, 20);
+
+    if(booking){
+        doc.text(`Booking ID: ${booking.id}`, 20, 40);
+        doc.text(`User: ${booking.user}`, 20, 50);
+        doc.text(`Package: ${booking.package.name}`, 20, 60);
+        doc.text(`Date: ${booking.date}`, 20, 70);
+        doc.text(`Amount: ₹${booking.totalPrice}`, 20, 80);
+    }
+
+    doc.save("ticket.pdf");
+}
+</script>
+
+</body>
+</html>

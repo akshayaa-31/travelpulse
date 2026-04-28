@@ -1,0 +1,28 @@
+# ---------------- CORE FLASK ----------------
+Flask==3.0.2
+Flask-Cors==4.0.0
+
+# ---------------- DATABASE ----------------
+Flask-SQLAlchemy==3.1.1
+PyMySQL==1.1.0
+
+# ---------------- AUTH ----------------
+PyJWT==2.8.0
+Flask-JWT-Extended==4.6.0
+
+# ---------------- PASSWORD HASHING ----------------
+Werkzeug==3.0.1
+
+# ---------------- DATA ANALYTICS ----------------
+pandas==2.2.1
+numpy==1.26.4
+
+# ---------------- QR CODE ----------------
+qrcode[pil]==7.4.2
+Pillow==10.2.0
+
+# ---------------- ENV VARIABLES ----------------
+python-dotenv==1.0.1
+
+# ---------------- DEPLOYMENT ----------------
+gunicorn==21.2.0
